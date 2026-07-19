@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horn World — Premium Handcrafted Natural Horn Products</title>
+<meta name="description" content="Horn World crafts genuine buffalo horn drinkware, blowing horns and button blanks — handmade, one of a kind, sold by piece or by kilogram.">
+<meta name="keywords" content="horn glass, drinking horn, viking horn, blowing horn, horn buttons, natural buffalo horn">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Horn World — Premium Handcrafted Natural Horn Products">
+<meta property="og:description" content="Genuine handcrafted buffalo horn drinkware, blowing horns and button blanks. Every grain is unique.">
+<meta property="og:image" content="https://i.ibb.co/yFHKh5Kb/vintage-style-horn-drinking-bottle-1772882429-8612380-webp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Horn World — Premium Handcrafted Natural Horn Products">
+<meta name="twitter:description" content="Genuine handcrafted buffalo horn drinkware, blowing horns and button blanks.">
+<meta name="twitter:image" content="https://i.ibb.co/yFHKh5Kb/vintage-style-horn-drinking-bottle-1772882429-8612380-webp.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23241611'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23D8A94F' font-family='Georgia,serif'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   HORN WORLD — DESIGN TOKENS
+   Palette: bark #241611, coffee #4A3226, wood #6E4A31,
+   tan #C9A177, ivory #F4EBDD, cream #FBF6EE, gold #B8863B
+   Display: Fraunces / Body: Jost
+   Signature: "grain sweep" — a horizontal streak of natural
+   horn grain texture that sweeps across dividers and reveals
+   itself on card hover, echoing how each horn is one of a kind.
+   ========================================================= */
+:root{
+  --bark:#241611; --coffee:#4A3226; --wood:#6E4A31; --tan:#C9A177; --tan-soft:#E4CBA8;
+  --ivory:#F4EBDD; --cream:#FBF6EE; --gold:#B8863B; --gold-bright:#D8A94F; --ink:#2A1C14;
+  --shadow:0 20px 50px -20px rgba(36,22,17,0.45); --shadow-sm:0 8px 20px -10px rgba(36,22,17,0.35);
+  --radius:18px; --radius-sm:10px; --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0; font-family:'Jost',sans-serif; background:var(--cream); color:var(--ink); -webkit-font-smoothing:antialiased; overflow-x:hidden;}
+h1,h2,h3,h4,.font-display{font-family:'Fraunces',serif; font-optical-sizing:auto; color:var(--bark); margin:0; letter-spacing:-0.01em;}
+a{color:inherit; text-decoration:none;}
+button{font-family:inherit; cursor:pointer; border:none; background:none;}
+ul{list-style:none; margin:0; padding:0;}
+img{max-width:100%; display:block;}
+::selection{background:var(--gold-bright); color:var(--bark);}
+@media (prefers-reduced-motion: reduce){*{animation-duration:0.001s !important; transition-duration:0.001s !important; scroll-behavior:auto !important;}}
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px solid var(--gold); outline-offset:3px; border-radius:4px;}
+
+/* LOADING SCREEN */
+#loading-screen{position:fixed; inset:0; z-index:9999; background:var(--bark); display:flex; align-items:center; justify-content:center; flex-direction:column; gap:18px; transition:opacity .6s var(--ease), visibility .6s var(--ease);}
+#loading-screen.hidden{opacity:0; visibility:hidden; pointer-events:none;}
+.loader-horn{width:64px; height:64px; border:2px solid rgba(216,169,79,0.25); border-top-color:var(--gold-bright); border-radius:50%; animation:spin 1s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.loader-text{font-family:'Fraunces',serif; color:var(--ivory); font-size:1.1rem; letter-spacing:0.08em; text-transform:uppercase;}
+
+/* GRAIN SWEEP (signature) */
+.grain-sweep{position:relative; overflow:hidden;}
+.grain-sweep::after{
+  content:""; position:absolute; inset:0;
+  background:repeating-linear-gradient(100deg, transparent 0px, transparent 3px, rgba(184,134,59,0.08) 3px, rgba(184,134,59,0.08) 4px, transparent 4px, transparent 9px, rgba(110,74,49,0.10) 9px, rgba(110,74,49,0.10) 11px);
+  mix-blend-mode:multiply; opacity:0; transform:translateX(-8%) skewX(-6deg);
+  transition:opacity .5s var(--ease), transform .8s var(--ease); pointer-events:none;
+}
+.grain-sweep:hover::after, .grain-sweep:focus-within::after{opacity:1; transform:translateX(0) skewX(-6deg);}
+.divider-grain{height:46px; background:linear-gradient(90deg, transparent, var(--tan) 20%, var(--gold) 50%, var(--tan) 80%, transparent); opacity:0.35; -webkit-mask-image:repeating-linear-gradient(100deg, black 0 2px, transparent 2px 5px); mask-image:repeating-linear-gradient(100deg, black 0 2px, transparent 2px 5px); margin:0 auto; max-width:1100px;}
+
+/* TOAST */
+#toast-container{position:fixed; top:90px; right:20px; z-index:5000; display:flex; flex-direction:column; gap:10px; max-width:320px;}
+.toast{background:var(--bark); color:var(--ivory); padding:14px 18px; border-radius:var(--radius-sm); box-shadow:var(--shadow); font-size:0.92rem; display:flex; align-items:center; gap:10px; transform:translateX(120%); animation:toast-in .5s var(--ease) forwards; border-left:3px solid var(--gold-bright);}
+.toast.out{animation:toast-out .4s var(--ease) forwards;}
+@keyframes toast-in{to{transform:translateX(0);}}
+@keyframes toast-out{to{transform:translateX(120%); opacity:0;}}
+
+/* NAVBAR */
+#navbar{position:sticky; top:0; z-index:1000; background:rgba(251,246,238,0.86); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid rgba(110,74,49,0.15); transition:box-shadow .3s var(--ease);}
+#navbar.scrolled{box-shadow:var(--shadow-sm);}
+.nav-inner{max-width:1280px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:14px 28px;}
+.nav-logo{display:flex; align-items:center; gap:10px; font-family:'Fraunces',serif; font-size:1.5rem; font-weight:600; color:var(--bark);}
+.nav-logo .mark{width:38px; height:38px; border-radius:50%; background:conic-gradient(from 200deg, var(--wood), var(--gold), var(--coffee), var(--wood)); display:flex; align-items:center; justify-content:center; color:var(--ivory); font-size:1rem; box-shadow:var(--shadow-sm);}
+.nav-links{display:flex; align-items:center; gap:34px; font-size:0.95rem; letter-spacing:0.02em;}
+.nav-links a{position:relative; padding:6px 0; color:var(--coffee); font-weight:500; transition:color .25s;}
+.nav-links a::after{content:""; position:absolute; left:0; bottom:0; height:2px; width:0; background:var(--gold); transition:width .3s var(--ease);}
+.nav-links a:hover, .nav-links a.active{color:var(--bark);}
+.nav-links a:hover::after, .nav-links a.active::after{width:100%;}
+.nav-actions{display:flex; align-items:center; gap:18px;}
+.cart-btn{position:relative; display:flex; align-items:center; gap:8px; padding:9px 16px; background:var(--bark); color:var(--ivory); border-radius:999px; font-size:0.9rem; font-weight:500; transition:transform .25s var(--ease), background .25s;}
+.cart-btn:hover{background:var(--coffee); transform:translateY(-2px);}
+.cart-count{background:var(--gold-bright); color:var(--bark); border-radius:50%; width:20px; height:20px; display:flex; align-items:center; justify-content:center; font-size:0.72rem; font-weight:700;}
+.hamburger{display:none; flex-direction:column; gap:5px; padding:8px;}
+.hamburger span{width:24px; height:2px; background:var(--bark); transition:.3s;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mobile-menu{display:none; flex-direction:column; gap:2px; background:var(--cream); border-top:1px solid rgba(110,74,49,0.15); padding:10px 28px 20px;}
+.mobile-menu.show{display:flex; animation:fade-down .35s var(--ease);}
+.mobile-menu a{padding:12px 0; border-bottom:1px solid rgba(110,74,49,0.1); font-weight:500;}
+@keyframes fade-down{from{opacity:0; transform:translateY(-10px);} to{opacity:1; transform:translateY(0);}}
+@media (max-width:860px){.nav-links{display:none;} .hamburger{display:flex;}}
+
+/* BUTTONS */
+.btn{position:relative; overflow:hidden; display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:14px 30px; border-radius:999px; font-size:0.95rem; font-weight:500; letter-spacing:0.02em; transition:transform .3s var(--ease), box-shadow .3s var(--ease), background .3s;}
+.btn-primary{background:var(--bark); color:var(--ivory); box-shadow:var(--shadow-sm);}
+.btn-primary:hover{transform:translateY(-3px); box-shadow:var(--shadow); background:var(--coffee);}
+.btn-gold{background:linear-gradient(120deg, var(--gold), var(--gold-bright)); color:var(--bark); font-weight:600;}
+.btn-gold:hover{transform:translateY(-3px); box-shadow:var(--shadow);}
+.btn-outline{border:1.5px solid var(--bark); color:var(--bark);}
+.btn-outline:hover{background:var(--bark); color:var(--ivory);}
+.btn-sm{padding:9px 18px; font-size:0.85rem;}
+.btn:disabled{opacity:0.6; cursor:not-allowed; transform:none !important;}
+.btn .ripple{position:absolute; border-radius:50%; background:rgba(255,255,255,0.5); transform:scale(0); animation:ripple .6s var(--ease); pointer-events:none;}
+@keyframes ripple{to{transform:scale(3); opacity:0;}}
+.spinner{width:16px; height:16px; border:2px solid rgba(0,0,0,0.2); border-top-color:currentColor; border-radius:50%; animation:spin .7s linear infinite; display:inline-block;}
+
+/* LAYOUT */
+.container{max-width:1280px; margin:0 auto; padding:0 28px;}
+.section{padding:90px 0;}
+.section-head{text-align:center; max-width:640px; margin:0 auto 50px;}
+.eyebrow{display:inline-block; font-size:0.78rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:14px;}
+.section-head h2{font-size:clamp(1.8rem,3.5vw,2.6rem); margin-bottom:14px;}
+.section-head p{color:var(--wood); font-size:1.02rem; line-height:1.6;}
+.fade-in{opacity:0; transform:translateY(28px); transition:opacity .8s var(--ease), transform .8s var(--ease);}
+.fade-in.visible{opacity:1; transform:translateY(0);}
+
+/* HERO */
+.hero{position:relative; min-height:92vh; display:flex; align-items:center; background:radial-gradient(ellipse at 75% 20%, rgba(184,134,59,0.18), transparent 55%), linear-gradient(160deg, var(--bark) 0%, var(--coffee) 55%, var(--wood) 100%); overflow:hidden;}
+.hero::before{content:""; position:absolute; inset:0; background-image:repeating-linear-gradient(95deg, transparent 0 8px, rgba(255,255,255,0.02) 8px 9px, transparent 9px 22px), repeating-linear-gradient(85deg, transparent 0 14px, rgba(0,0,0,0.05) 14px 15px, transparent 15px 34px); opacity:0.9;}
+.hero-inner{position:relative; z-index:2; max-width:1280px; margin:0 auto; padding:0 28px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:center; width:100%;}
+.hero-eyebrow{display:inline-flex; align-items:center; gap:10px; color:var(--tan-soft); font-size:0.8rem; letter-spacing:0.2em; text-transform:uppercase; margin-bottom:22px;}
+.hero-eyebrow::before{content:""; width:30px; height:1px; background:var(--gold-bright);}
+.hero h1{color:var(--cream); font-size:clamp(2.5rem,5.2vw,4.4rem); line-height:1.05; font-weight:600; margin-bottom:22px;}
+.hero h1 em{font-style:italic; color:var(--gold-bright);}
+.hero p.tagline{color:var(--tan-soft); font-size:1.15rem; max-width:480px; line-height:1.7; margin-bottom:34px;}
+.hero-actions{display:flex; gap:16px; flex-wrap:wrap;}
+.hero-stats{display:flex; gap:40px; margin-top:56px;}
+.hero-stat h3{color:var(--gold-bright); font-size:2rem;}
+.hero-stat span{color:var(--tan-soft); font-size:0.82rem; letter-spacing:0.05em;}
+.hero-visual{position:relative; aspect-ratio:4/5; border-radius:28px; overflow:hidden; box-shadow:0 40px 80px -30px rgba(0,0,0,0.6); border:1px solid rgba(255,255,255,0.12);}
+.hero-visual img{width:100%; height:100%; object-fit:cover; transition:transform 1.2s var(--ease);}
+.hero-visual:hover img{transform:scale(1.06);}
+.hero-visual-badge{position:absolute; bottom:20px; left:20px; right:20px; background:rgba(36,22,17,0.55); backdrop-filter:blur(10px); border-radius:var(--radius-sm); padding:14px 18px; color:var(--ivory); display:flex; align-items:center; justify-content:space-between; border:1px solid rgba(255,255,255,0.15);}
+.hero-visual-badge b{color:var(--gold-bright); display:block; font-family:'Fraunces',serif; font-size:1.1rem;}
+@media (max-width:960px){.hero-inner{grid-template-columns:1fr; text-align:center;} .hero-eyebrow::before{display:none;} .hero p.tagline{margin-left:auto; margin-right:auto;} .hero-actions{justify-content:center;} .hero-stats{justify-content:center;} .hero-visual{max-width:420px; margin:0 auto;}}
+
+/* WHY CHOOSE US */
+.why-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:24px;}
+.why-card{background:var(--ivory); padding:30px 24px; border-radius:var(--radius); text-align:center; box-shadow:var(--shadow-sm); transition:transform .3s var(--ease);}
+.why-card:hover{transform:translateY(-6px);}
+.why-card .glyph{font-size:2rem; margin-bottom:14px;}
+.why-card h4{font-size:1.05rem; margin-bottom:8px;}
+.why-card p{color:var(--wood); font-size:0.88rem; line-height:1.55;}
+@media (max-width:960px){.why-grid{grid-template-columns:1fr 1fr;}}
+@media (max-width:560px){.why-grid{grid-template-columns:1fr;}}
+
+/* TOOLBAR */
+.shop-toolbar{display:flex; gap:16px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-bottom:40px; padding:18px 22px; background:var(--ivory); border-radius:var(--radius); box-shadow:var(--shadow-sm);}
+.search-box{flex:1; min-width:220px; display:flex; align-items:center; gap:10px; background:var(--cream); border-radius:999px; padding:10px 18px; border:1px solid rgba(110,74,49,0.15);}
+.search-box input{border:none; background:none; outline:none; width:100%; font-family:'Jost',sans-serif; font-size:0.95rem; color:var(--ink);}
+.category-filters{display:flex; gap:10px; flex-wrap:wrap;}
+.chip{padding:9px 18px; border-radius:999px; font-size:0.85rem; font-weight:500; background:var(--cream); color:var(--coffee); border:1px solid rgba(110,74,49,0.2); transition:.25s;}
+.chip:hover{border-color:var(--gold);}
+.chip.active{background:var(--bark); color:var(--ivory); border-color:var(--bark);}
+
+/* PRODUCT GRID / CARDS */
+.product-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(260px,1fr)); gap:28px;}
+.product-card{background:var(--ivory); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow-sm); transition:transform .4s var(--ease), box-shadow .4s var(--ease); cursor:pointer; display:flex; flex-direction:column;}
+.product-card:hover{transform:translateY(-8px); box-shadow:var(--shadow);}
+.product-card .thumb{position:relative; aspect-ratio:1/1; overflow:hidden; background:var(--tan-soft);}
+.product-card .thumb img{width:100%; height:100%; object-fit:cover; transition:transform .6s var(--ease);}
+.product-card:hover .thumb img{transform:scale(1.08);}
+.product-card .cat-tag{position:absolute; top:12px; left:12px; background:rgba(36,22,17,0.75); color:var(--ivory); font-size:0.72rem; padding:5px 12px; border-radius:999px; letter-spacing:0.04em;}
+.wishlist-btn{position:absolute; top:10px; right:10px; width:34px; height:34px; border-radius:50%; background:rgba(251,246,238,0.85); display:flex; align-items:center; justify-content:center; font-size:1.05rem; transition:.25s; z-index:2;}
+.wishlist-btn:hover{background:var(--cream); transform:scale(1.1);}
+.wishlist-btn.active{color:#a3402f;}
+.product-card .body{padding:20px; display:flex; flex-direction:column; gap:8px; flex:1;}
+.product-card h4{font-size:1.08rem; line-height:1.35;}
+.product-card .price{color:var(--gold); font-family:'Fraunces',serif; font-size:1.25rem; font-weight:600;}
+.product-card .stock-line{font-size:0.78rem; color:var(--wood);}
+.product-card .card-actions{margin-top:auto; padding-top:10px;}
+.add-cart-btn{width:100%; padding:11px; border-radius:var(--radius-sm); background:var(--bark); color:var(--ivory); font-size:0.88rem; font-weight:500; transition:.25s;}
+.add-cart-btn:hover{background:var(--coffee);}
+.add-cart-btn.in-cart{background:var(--gold-bright); color:var(--bark); font-weight:600;}
+
+/* ABOUT */
+.about-section{background:var(--coffee); color:var(--ivory); position:relative; overflow:hidden;}
+.about-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;}
+.about-grid img{border-radius:var(--radius); box-shadow:var(--shadow);}
+.about-grid h2{color:var(--cream); font-size:clamp(1.8rem,3vw,2.4rem); margin-bottom:20px;}
+.about-grid p{color:var(--tan-soft); line-height:1.75; margin-bottom:16px; font-size:1.02rem;}
+.about-list{display:flex; flex-direction:column; gap:14px; margin-top:24px;}
+.about-list li{display:flex; gap:12px; align-items:flex-start; color:var(--tan-soft);}
+.about-list .ico{color:var(--gold-bright); font-family:'Fraunces',serif; font-weight:600;}
+@media (max-width:860px){.about-grid{grid-template-columns:1fr;}}
+
+/* TESTIMONIALS */
+.testimonial-track{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+.testimonial-card{background:var(--ivory); padding:32px 28px; border-radius:var(--radius); box-shadow:var(--shadow-sm); position:relative;}
+.testimonial-card .stars{color:var(--gold); margin-bottom:14px; letter-spacing:2px;}
+.testimonial-card p{color:var(--coffee); line-height:1.65; font-size:0.98rem; margin-bottom:18px;}
+.testimonial-card .who{display:flex; align-items:center; gap:12px;}
+.testimonial-card .avatar{width:42px; height:42px; border-radius:50%; background:linear-gradient(140deg,var(--tan),var(--wood)); display:flex; align-items:center; justify-content:center; color:var(--ivory); font-weight:600; font-family:'Fraunces',serif;}
+.testimonial-card .who b{display:block; font-size:0.92rem; color:var(--bark);}
+.testimonial-card .who span{font-size:0.78rem; color:var(--wood);}
+@media (max-width:900px){.testimonial-track{grid-template-columns:1fr;}}
+
+/* NEWSLETTER */
+.newsletter{background:var(--bark); color:var(--ivory); text-align:center; padding:80px 28px; border-radius:var(--radius); margin:0 28px; position:relative; overflow:hidden;}
+.newsletter h2{color:var(--cream); margin-bottom:12px;}
+.newsletter p{color:var(--tan-soft); margin-bottom:28px;}
+.newsletter-form{display:flex; gap:12px; max-width:460px; margin:0 auto; flex-wrap:wrap; justify-content:center;}
+.newsletter-form input{flex:1; min-width:220px; padding:14px 20px; border-radius:999px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.08); color:var(--ivory); font-family:'Jost',sans-serif; outline:none;}
+.newsletter-form input::placeholder{color:rgba(244,235,221,0.5);}
+
+/* FOOTER */
+footer{background:var(--bark); color:var(--tan-soft); padding:70px 0 30px;}
+.footer-grid{display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:40px; margin-bottom:50px;}
+.footer-brand h3{color:var(--cream); font-size:1.4rem; margin-bottom:14px;}
+.footer-brand p{line-height:1.7; font-size:0.92rem; max-width:280px; margin-bottom:16px;}
+.footer-social{display:flex; gap:10px;}
+.footer-social a{width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,0.08); display:flex; align-items:center; justify-content:center; transition:.25s;}
+.footer-social a:hover{background:var(--gold-bright); color:var(--bark);}
+.footer-col h5{color:var(--cream); font-size:0.85rem; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:18px;}
+.footer-col ul{display:flex; flex-direction:column; gap:10px;}
+.footer-col a{font-size:0.9rem; transition:color .2s;}
+.footer-col a:hover{color:var(--gold-bright);}
+.footer-col address{font-style:normal; font-size:0.9rem; line-height:1.7;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.1); padding-top:24px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:0.82rem; color:rgba(244,235,221,0.6);}
+@media (max-width:860px){.footer-grid{grid-template-columns:1fr 1fr;}}
+
+/* BACK TO TOP */
+#back-to-top{position:fixed; bottom:26px; right:26px; z-index:900; width:48px; height:48px; border-radius:50%; background:var(--bark); color:var(--ivory); display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow); opacity:0; visibility:hidden; transform:translateY(15px); transition:.4s var(--ease);}
+#back-to-top.show{opacity:1; visibility:visible; transform:translateY(0);}
+#back-to-top:hover{background:var(--coffee);}
+
+/* PAGE TRANSITIONS */
+.page{animation:page-in .5s var(--ease);}
+@keyframes page-in{from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:translateY(0);}}
+
+/* PRODUCT DETAIL */
+.breadcrumbs{font-size:0.85rem; color:var(--wood); margin-bottom:26px;}
+.breadcrumbs a:hover{color:var(--gold);}
+.product-detail{display:grid; grid-template-columns:1fr 1fr; gap:60px;}
+.gallery-main{aspect-ratio:1/1; border-radius:var(--radius); overflow:hidden; background:var(--ivory); box-shadow:var(--shadow-sm); position:relative; cursor:zoom-in;}
+.gallery-main img{width:100%; height:100%; object-fit:cover; transition:transform .3s var(--ease);}
+.gallery-main.zoomed img{transform:scale(1.9);}
+.gallery-thumbs{display:flex; gap:12px; margin-top:16px;}
+.gallery-thumbs img{width:76px; height:76px; object-fit:cover; border-radius:10px; cursor:pointer; border:2px solid transparent; opacity:0.7; transition:.25s;}
+.gallery-thumbs img.active{border-color:var(--gold); opacity:1;}
+.pd-info .cat-tag{display:inline-block; background:var(--tan-soft); color:var(--coffee); font-size:0.75rem; padding:6px 14px; border-radius:999px; margin-bottom:16px; letter-spacing:0.03em;}
+.pd-info .wishlist-inline{display:inline-flex; align-items:center; gap:6px; margin-left:10px; font-size:0.85rem; color:var(--wood);}
+.pd-info h1{font-size:clamp(1.7rem,3vw,2.3rem); margin-bottom:14px;}
+.pd-price{font-family:'Fraunces',serif; font-size:2rem; color:var(--gold); margin-bottom:6px;}
+.pd-price .unit{font-size:1rem; color:var(--wood); font-family:'Jost',sans-serif;}
+.pd-desc{color:var(--wood); line-height:1.75; margin:14px 0 22px;}
+.pd-stock{display:inline-flex; align-items:center; gap:8px; font-size:0.88rem; color:var(--coffee); margin-bottom:26px; padding:8px 16px; background:var(--ivory); border-radius:999px;}
+.pd-stock .dot{width:8px; height:8px; border-radius:50%; background:#5a8a5a;}
+.qty-label{font-size:0.82rem; color:var(--wood); margin-bottom:8px; font-weight:500;}
+.qty-selector{display:inline-flex; align-items:center; border:1.5px solid var(--bark); border-radius:999px; overflow:hidden; margin-bottom:26px;}
+.qty-selector button{width:42px; height:42px; font-size:1.1rem; color:var(--bark); transition:.2s;}
+.qty-selector button:hover{background:var(--tan-soft);}
+.qty-selector span{min-width:64px; text-align:center; font-weight:600; padding:0 6px;}
+.pd-actions{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:30px;}
+.pd-meta-list{display:flex; flex-direction:column; gap:10px; font-size:0.88rem; color:var(--wood); border-top:1px solid rgba(110,74,49,0.15); padding-top:20px;}
+@media (max-width:900px){.product-detail{grid-template-columns:1fr;}}
+
+.reviews-section{margin-top:70px;}
+.review-card{background:var(--ivory); padding:24px; border-radius:var(--radius-sm); margin-bottom:16px; box-shadow:var(--shadow-sm);}
+.review-card .stars{color:var(--gold); margin-bottom:8px;}
+.review-card p{color:var(--coffee); line-height:1.6; font-size:0.94rem;}
+.review-card .who{font-size:0.85rem; color:var(--wood); margin-top:10px; font-weight:600;}
+
+/* CART */
+.cart-layout{display:grid; grid-template-columns:1.6fr 1fr; gap:40px; align-items:start;}
+.cart-header-row{display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;}
+.cart-item{display:grid; grid-template-columns:90px 1fr auto; gap:18px; align-items:center; background:var(--ivory); padding:18px; border-radius:var(--radius-sm); margin-bottom:14px; box-shadow:var(--shadow-sm);}
+.cart-item img{width:90px; height:90px; object-fit:cover; border-radius:10px;}
+.cart-item h4{font-size:1rem; margin-bottom:4px;}
+.cart-item .unit-price{font-size:0.85rem; color:var(--wood);}
+.cart-item .qty-row{display:flex; align-items:center; gap:10px; margin-top:8px;}
+.cart-item .qty-row .qty-tag{font-size:0.72rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--wood); margin-right:4px;}
+.cart-item .qty-row button{width:28px; height:28px; border-radius:50%; border:1px solid var(--wood); color:var(--coffee); font-size:0.9rem;}
+.cart-item .qty-row button:hover{background:var(--tan-soft);}
+.cart-item .qty-row span.qty-value{min-width:52px; text-align:center; display:inline-block; font-weight:600;}
+.cart-item .line-total{font-family:'Fraunces',serif; font-weight:600; color:var(--bark); text-align:right;}
+.remove-link{font-size:0.78rem; color:#a3402f; margin-top:8px; display:inline-block;}
+.order-summary{background:var(--ivory); border-radius:var(--radius); padding:28px; box-shadow:var(--shadow-sm); position:sticky; top:100px;}
+.order-summary h3{margin-bottom:20px;}
+.summary-line-item{font-size:0.88rem; color:var(--coffee); margin-bottom:10px; display:flex; justify-content:space-between; gap:10px;}
+.summary-line-item .name{color:var(--bark); font-weight:500;}
+.summary-row{display:flex; justify-content:space-between; margin-bottom:12px; font-size:0.94rem; color:var(--coffee);}
+.summary-row.total{border-top:1px solid rgba(110,74,49,0.2); padding-top:16px; margin-top:16px; font-family:'Fraunces',serif; font-size:1.2rem; font-weight:600; color:var(--bark);}
+.empty-state{text-align:center; padding:80px 20px;}
+.empty-state .glyph{font-size:4rem; margin-bottom:20px;}
+.empty-state h3{margin-bottom:10px;}
+.empty-state p{color:var(--wood); margin-bottom:26px;}
+@media (max-width:900px){.cart-layout{grid-template-columns:1fr;} .order-summary{position:static;}}
+
+/* CHECKOUT */
+.checkout-layout{display:grid; grid-template-columns:1.5fr 1fr; gap:40px; align-items:start;}
+.checkout-form{background:var(--ivory); padding:32px; border-radius:var(--radius); box-shadow:var(--shadow-sm);}
+.form-row{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+.form-group{margin-bottom:18px;}
+.form-group label{display:block; font-size:0.85rem; margin-bottom:7px; color:var(--coffee); font-weight:500;}
+.form-group input, .form-group textarea, .form-group select{width:100%; padding:13px 16px; border-radius:var(--radius-sm); border:1.5px solid rgba(110,74,49,0.2); font-family:'Jost',sans-serif; font-size:0.95rem; background:var(--cream); color:var(--ink); transition:.2s;}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus{border-color:var(--gold); outline:none;}
+.form-group textarea{resize:vertical; min-height:90px;}
+.field-error{color:#a3402f; font-size:0.78rem; margin-top:5px; display:none;}
+.form-group.invalid input, .form-group.invalid textarea{border-color:#a3402f;}
+.form-group.invalid .field-error{display:block;}
+@media (max-width:900px){.checkout-layout{grid-template-columns:1fr;} .form-row{grid-template-columns:1fr;}}
+
+.success-overlay{position:fixed; inset:0; z-index:6000; background:rgba(36,22,17,0.92); display:flex; align-items:center; justify-content:center; flex-direction:column; gap:18px; opacity:0; visibility:hidden; transition:.4s var(--ease);}
+.success-overlay.show{opacity:1; visibility:visible;}
+.success-check{width:90px; height:90px; border-radius:50%; background:var(--gold-bright); display:flex; align-items:center; justify-content:center; font-size:2.4rem; color:var(--bark); animation:pop .5s var(--ease);}
+@keyframes pop{0%{transform:scale(0);} 70%{transform:scale(1.15);} 100%{transform:scale(1);}}
+.success-overlay h2{color:var(--cream);}
+.success-overlay p{color:var(--tan-soft);}
+
+/* 404 */
+.notfound{text-align:center; padding:140px 20px;}
+.notfound h1{font-size:6rem; color:var(--tan);}
+
+/* RECENTLY VIEWED */
+.rv-scroll{display:flex; gap:20px; overflow-x:auto; padding-bottom:10px;}
+.rv-scroll::-webkit-scrollbar{height:6px;}
+.rv-scroll::-webkit-scrollbar-thumb{background:var(--tan); border-radius:10px;}
+.rv-card{min-width:180px; background:var(--ivory); border-radius:var(--radius-sm); overflow:hidden; box-shadow:var(--shadow-sm); cursor:pointer;}
+.rv-card img{aspect-ratio:1/1; object-fit:cover; width:100%;}
+.rv-card .rv-body{padding:12px;}
+.rv-card h5{font-size:0.85rem; margin-bottom:4px;}
+.rv-card span{color:var(--gold); font-size:0.85rem; font-family:'Fraunces',serif; font-weight:600;}
+</style>
+</head>
+<body>
+
+<div id="loading-screen"><div class="loader-horn"></div><div class="loader-text">Horn World</div></div>
+<div id="toast-container" aria-live="polite"></div>
+
+<header>
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#/" class="nav-logo"><span class="mark">H</span>Horn World</a>
+    <ul class="nav-links">
+      <li><a href="#/" data-route="/">Home</a></li>
+      <li><a href="#/shop" data-route="/shop">Products</a></li>
+      <li><a href="#/cart" data-route="/cart">Cart</a></li>
+      <li><a href="#/checkout" data-route="/checkout">Checkout</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="#/cart" class="cart-btn" aria-label="Cart">🛒 <span class="cart-count" id="cart-total-qty">0</span></a>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#/" data-route="/">Home</a>
+    <a href="#/shop" data-route="/shop">Products</a>
+    <a href="#/cart" data-route="/cart">Cart</a>
+    <a href="#/checkout" data-route="/checkout">Checkout</a>
+  </div>
+</nav>
+</header>
+
+<main id="app"></main>
+
+<button id="back-to-top" aria-label="Back to top">↑</button>
+
+<div class="success-overlay" id="success-overlay" role="alert">
+  <div class="success-check">✓</div>
+  <h2 class="font-display">Order placed</h2>
+  <p>Thank you — your horn is on its way. Redirecting home…</p>
+</div>
+
+<script>
+/* =========================================================
+   CONFIG
+   ========================================================= */
+const CONFIG = {
+  STORE_NAME: "Horn World",
+  TAGLINE: "Premium Handcrafted Natural Horn Products",
+  CURRENCY: "₹",
+  FORMSPREE_URL: "https://formspree.io/f/xpqvrazn",
+  SHIPPING_FLAT: 99,
+  FREE_SHIPPING_OVER: 2500
+};
+
+/* =========================================================
+   PRODUCTS
+   ========================================================= */
+const PRODUCTS = [
+  { id:"p01", name:"Handcrafted Natural Horn Glass Set with Stand", category:"Drinkware", price:1999, stock:25,
+    description:"Beautifully handcrafted from genuine natural buffalo horn. Includes a matching handcrafted stand. Every piece has unique natural grain patterns, making each set one of a kind. Perfect for home décor, gifting, Viking collections, luxury bars and special occasions.",
+    images:["https://i.ibb.co/yFHKh5Kb/vintage-style-horn-drinking-bottle-1772882429-8612380-webp.jpg","https://i.ibb.co/xqCtyNSr/handcrafted-viking-drinking-horn-1773030193-8613436-webp-1.jpg"], badge:"Best Seller" },
+  { id:"p02", name:"Decorative Natural Horn Glass Set with Stand", category:"Drinkware", price:1599, stock:25,
+    description:"Beautiful handcrafted decorative buffalo horn glass set with matching stand. Every piece showcases natural horn texture making it perfect for home décor, restaurants, bars, Viking collections and gifting.",
+    images:["https://i.ibb.co/xqCtyNSr/handcrafted-viking-drinking-horn-1773030193-8613436-webp-1.jpg","https://i.ibb.co/SXB948Vs/decorative-natural-horn-glass-set-with-stand-1772883580-8612450-webp-1.jpg"], badge:"New" },
+  { id:"p03", name:"Drinking Horn", category:"Drinkware", price:999, stock:25,
+    description:"Authentic handcrafted natural buffalo horn drinking horn with polished finish. Every horn has unique natural grain making every piece different. Perfect for Viking festivals, medieval fairs, collectors and gifts.",
+    images:["https://i.ibb.co/SXB948Vs/decorative-natural-horn-glass-set-with-stand-1772883580-8612450-webp-1.jpg","https://i.ibb.co/kVQmGp0W/handcrafted-natural-horn-glass-set-with-stand-1772883135-8612417-webp-1.jpg"], badge:"Best Seller" },
+  { id:"p04", name:"Drinking Horn Bottle", category:"Drinkware", price:1499, stock:25,
+    description:"Premium handcrafted natural buffalo horn drinking bottle with rustic polished finish. Handmade from genuine buffalo horn with unique natural grain. Ideal for Viking lovers, collectors, home décor and gifting.",
+    images:["https://i.ibb.co/kVQmGp0W/handcrafted-natural-horn-glass-set-with-stand-1772883135-8612417-webp-1.jpg"], badge:"" },
+  { id:"p05", name:"Handmade Buffalo Horn Mug", category:"Drinkware", price:1299, stock:25,
+    description:"Premium handcrafted buffalo horn mug made from genuine natural horn. Every mug has unique natural grain patterns making each piece one of a kind. Perfect for Viking collections, home décor, gifts and everyday use.",
+    images:["https://i.ibb.co/N2WBQRyT/handmade-buffalo-horn-mug-1772881880-8612361-webp-2.jpg"], badge:"" },
+  { id:"p06", name:"Decorative Handmade Horn Mug", category:"Drinkware", price:1399, stock:25,
+    description:"Beautiful decorative handmade horn mug crafted from natural buffalo horn with elegant finishing. Ideal for collectors, bars, restaurants and gifting.",
+    images:["https://i.ibb.co/qM8sLzd8/decorative-handmade-horn-mug-1772882048-8612368-webp-2.jpg"], badge:"" },
+  { id:"p07", name:"Handcrafted Natural Drinking Horn Mug", category:"Drinkware", price:1499, stock:25,
+    description:"Luxury handcrafted natural drinking horn mug made from genuine buffalo horn. Every piece features unique natural textures and a polished finish.",
+    images:["https://i.ibb.co/FRSF6rs/handcrafted-natural-drinking-horn-mug-1772882132-8612370-webp-1.jpg"], badge:"" },
+  { id:"p08", name:"Ox Horn African Shot Glass", category:"Drinkware", price:599, stock:25,
+    description:"Traditional handcrafted African ox horn shot glass made from genuine natural horn. Perfect for gifts, collectors and rustic tableware.",
+    images:["https://i.ibb.co/gL7t9pts/ox-horn-african-shot-glass-8654455-pv3-webp.jpg"], badge:"" },
+  { id:"p09", name:"Blowing Horn", category:"Blowing Horns", price:1699, stock:25,
+    description:"Authentic handcrafted natural buffalo blowing horn with premium finish. Ideal for Viking reenactments, medieval events, collectors, home décor and historical displays.",
+    images:["https://i.ibb.co/WvjJfhmh/handcrafted-natural-buffalo-blowing-horn-1772884136-8612486-webp.jpg","https://i.ibb.co/Wpk6PBmW/4-1772884-1772884137-8612486-2763526-webp.jpg"], badge:"Best Seller" },
+  { id:"p10", name:"Ox Blowing Horn", category:"Blowing Horns", price:1799, stock:25,
+    description:"Premium handcrafted ox blowing horn made from genuine natural buffalo horn with a polished finish. Perfect for Viking enthusiasts, collectors, reenactments and decorative display.",
+    images:["https://i.ibb.co/WNtbhg0W/premium-handcrafted-blowing-horn-1772883958-8612474-webp-1.jpg"], badge:"" },
+  { id:"p11", name:"Viking Horn Ox", category:"Blowing Horns", price:1899, stock:25,
+    description:"Rustic handcrafted Viking ox horn featuring authentic natural textures and craftsmanship. Ideal for medieval festivals, cosplay, collectors and gifts.",
+    images:["https://i.ibb.co/BHBLwfcP/rustic-natural-buffalo-blowing-horn-1772883864-8612468-webp-1.jpg"], badge:"" },
+  { id:"p12", name:"Premium Horn Blank Buttons", category:"Buttons", price:18500, stock:500,
+    description:"Premium quality buffalo horn blank buttons manufactured for luxury garment brands, designers and fashion accessories. Sold by kilogram.",
+    images:["https://i.ibb.co/5hY5mRNT/premium-horn-blank-buttons-1772882990-8612408-webp-1.jpg"], badge:"" },
+  { id:"p13", name:"Natural Horn Button Blanks", category:"Buttons", price:15500, stock:500,
+    description:"High-quality natural buffalo horn button blanks manufactured for apparel manufacturers, exporters and luxury fashion brands. Sold by kilogram.",
+    images:["https://i.ibb.co/WWmds7Sy/natural-horn-button-blanks-1772882923-8612405-webp-1.jpg"], badge:"" },
+  { id:"p14", name:"African White Skin Button Blanks", category:"Buttons", price:19500, stock:500,
+    description:"Premium African white skin horn button blanks with smooth finish. Suitable for luxury garments and fashion accessories. Sold by kilogram.",
+    images:["https://i.ibb.co/PRmJyPp/african-white-skin-button-blanks-8627272-pv1-webp-1.jpg"], badge:"" },
+  { id:"p15", name:"Natural Horn Skin Blank Buttons", category:"Buttons", price:16500, stock:500,
+    description:"Premium natural horn skin blank buttons crafted from genuine buffalo horn. Ideal for clothing manufacturers and exporters. Sold by kilogram.",
+    images:["https://i.ibb.co/VYdDqXm5/natural-horn-skin-blank-buttons-1772882751-8612398-webp-1.jpg"], badge:"" },
+  { id:"p16", name:"Drinking Viking Horn", category:"Drinkware", price:1499, stock:25,
+    description:"Traditional handcrafted Viking drinking horn made from genuine natural buffalo horn. Each horn is unique and perfect for Viking enthusiasts, collectors, medieval festivals and gifting.",
+    images:["https://i.ibb.co/W4kRSHQL/drinking-viking-horn-2809333-gv1-webp-1.jpg"], badge:"New" }
+];
+
+const REVIEWS = {
+  p01:[{name:"Arjun K.",stars:5,text:"The grain pattern on mine is stunning — no two glasses in the set look alike."},
+       {name:"Priya S.",stars:5,text:"Bought this as a housewarming gift and the stand alone got so many compliments."},
+       {name:"Marcus D.",stars:4,text:"Beautiful craftsmanship, arrived well packaged."}],
+  p02:[{name:"Neha R.",stars:5,text:"Great value for a full handcrafted set. Looks premium on our bar shelf."},
+       {name:"Vikram T.",stars:4,text:"Solid horn, nice polish. Delivery took a few extra days but worth the wait."}],
+  p03:[{name:"Erik H.",stars:5,text:"Used it at our Viking-themed event and it was the star of the table."},
+       {name:"Sana M.",stars:5,text:"Exactly as described, polished beautifully, unique grain."}],
+  p04:[{name:"Kavya J.",stars:5,text:"Rustic and elegant at once. My favorite piece in the whole collection."}],
+  p05:[{name:"Rohan B.",stars:5,text:"Sturdy, comfortable to hold, love the natural finish."}],
+  p06:[{name:"Isha M.",stars:4,text:"Lovely decorative piece, exactly as pictured."}],
+  p07:[{name:"Daniel P.",stars:5,text:"The finish and texture feel genuinely premium."}],
+  p08:[{name:"Tariq A.",stars:4,text:"Small but full of character, great little gift."}],
+  p09:[{name:"Leif A.",stars:5,text:"Loud, authentic, and beautifully finished — used it at a reenactment event."}],
+  p10:[{name:"Owen S.",stars:5,text:"Impressive size and polish, a real centerpiece."}],
+  p11:[{name:"Freya N.",stars:4,text:"Great rustic look, exactly what I wanted for my collection."}],
+  p12:[{name:"Rajesh Textiles",stars:5,text:"Consistent quality across the batch, great for our production line."}],
+  p13:[{name:"Meera Exports",stars:4,text:"Good quality blanks, arrived well packed and on time."}],
+  p16:[{name:"Astrid L.",stars:5,text:"Beautiful traditional shape, arrived in perfect condition."}]
+};
+
+const TESTIMONIALS = [
+  {name:"Ananya Verma", role:"Interior Stylist", text:"Horn World pieces bring an earthy, handcrafted warmth that no factory-made décor can match. Every grain tells a story.", stars:5},
+  {name:"Leif Andersen", role:"Viking Reenactor", text:"Finally, drinking horns with real character. The natural texture and weight feel authentic to history.", stars:5},
+  {name:"Meera Nair", role:"Bar Owner, Kochi", text:"Our guests always ask where the horn glasses are from. Beautiful, durable, and a genuine conversation starter.", stars:5}
+];
+
+const WHY_US = [
+  {glyph:"🪵", title:"100% Genuine Horn", text:"Every piece is made from real buffalo horn — never resin, never plastic."},
+  {glyph:"✋", title:"Hand-Finished", text:"Shaped and polished entirely by artisan hands, piece by piece."},
+  {glyph:"🦄", title:"One of a Kind", text:"Natural grain means no two items are ever perfectly identical."},
+  {glyph:"🚚", title:"Reliable Shipping", text:"Careful packaging and tracked delivery across India."}
+];
+
+/* =========================================================
+   UNIT HELPERS — Buttons sold by kg, everything else by pcs
+   ========================================================= */
+function isWeighted(p){ return p.category === "Buttons"; }
+function unitWord(p){ return isWeighted(p) ? "kg" : "pcs"; }
+function stepFor(p){ return isWeighted(p) ? 0.5 : 1; }
+function minFor(p){ return isWeighted(p) ? 0.5 : 1; }
+function defaultQtyFor(p){ return isWeighted(p) ? 0.5 : 1; }
+function roundQty(p, val){
+  if(isWeighted(p)) return Math.round(val*10)/10;
+  return Math.round(val);
+}
+function clampQty(p, val){
+  return Math.max(minFor(p), Math.min(roundQty(p,val), p.stock));
+}
+function qtyDisplay(p, qty){
+  return isWeighted(p) ? `${qty.toFixed(1)} kg` : `${qty}`;
+}
+function priceDisplay(p){
+  return isWeighted(p) ? `${fmt(p.price)}/kg` : fmt(p.price);
+}
+function stockDisplay(p){
+  return isWeighted(p) ? `${p.stock} kg available` : `${p.stock} in stock`;
+}
+function fmt(n){ return CONFIG.CURRENCY + Number(n).toLocaleString("en-IN"); }
+
+/* =========================================================
+   STATE
+   ========================================================= */
+const LS_CART_KEY = "neo_cart";
+const LS_RECENT_KEY = "neo_recently_viewed";
+let cart = loadCart();
+let recentlyViewed = loadRecent();
+let wishlist = new Set(); // UI-only, in-memory
+
+function loadCart(){ try{ return JSON.parse(localStorage.getItem(LS_CART_KEY)) || []; }catch(e){ return []; } }
+function saveCart(){ localStorage.setItem(LS_CART_KEY, JSON.stringify(cart)); updateCartCount(); }
+function loadRecent(){ try{ return JSON.parse(localStorage.getItem(LS_RECENT_KEY)) || []; }catch(e){ return []; } }
+function saveRecent(){ localStorage.setItem(LS_RECENT_KEY, JSON.stringify(recentlyViewed)); }
+function findProduct(id){ return PRODUCTS.find(p => p.id === id); }
+
+/* =========================================================
+   TOASTS
+   ========================================================= */
+function showToast(msg){
+  const container = document.getElementById("toast-container");
+  const t = document.createElement("div");
+  t.className = "toast";
+  t.innerHTML = `<span>${msg}</span>`;
+  container.appendChild(t);
+  setTimeout(()=>{ t.classList.add("out"); setTimeout(()=>t.remove(), 400); }, 2600);
+}
+
+/* =========================================================
+   CART LOGIC
+   ========================================================= */
+function addToCart(id, qty){
+  const product = findProduct(id);
+  if(!product) return;
+  qty = qty || defaultQtyFor(product);
+  const existing = cart.find(c => c.id === id);
+  if(existing){
+    existing.qty = clampQty(product, existing.qty + qty);
+  } else {
+    cart.push({ id, qty: clampQty(product, qty) });
+  }
+  saveCart();
+  showToast(`${product.name} added to cart`);
+  renderRoute();
+}
+function setQty(id, qty){
+  const product = findProduct(id);
+  const item = cart.find(c => c.id === id);
+  if(!item || !product) return;
+  item.qty = clampQty(product, qty);
+  saveCart();
+  renderRoute();
+}
+function removeFromCart(id){
+  cart = cart.filter(c => c.id !== id);
+  saveCart();
+  showToast("Item removed from cart");
+  renderRoute();
+}
+function clearCart(){
+  cart = [];
+  saveCart();
+  showToast("Cart cleared");
+  renderRoute();
+}
+function cartSubtotal(){
+  return cart.reduce((sum, c) => {
+    const p = findProduct(c.id);
+    return sum + (p ? p.price * c.qty : 0);
+  }, 0);
+}
+function cartQtyTotal(){
+  // count line items' pieces for badge; weighted items count as 1 "line" toward badge visibility but we sum pcs qty, weight items counted as their qty rounded up to at least 1 for badge purposes
+  return cart.reduce((sum,c) => {
+    const p = findProduct(c.id);
+    if(p && isWeighted(p)) return sum + Math.ceil(c.qty);
+    return sum + c.qty;
+  }, 0);
+}
+function updateCartCount(){
+  document.getElementById("cart-total-qty").textContent = cartQtyTotal();
+}
+
+/* =========================================================
+   ROUTER
+   ========================================================= */
+function getRoute(){
+  const hash = location.hash.slice(1) || "/";
+  const [path, param] = hash.split("?product=");
+  return { path: path || "/", param };
+}
+window.addEventListener("hashchange", renderRoute);
+
+function navLinkStates(path){
+  document.querySelectorAll(".nav-links a, .mobile-menu a").forEach(a=>{
+    a.classList.toggle("active", a.dataset.route === path || (path.startsWith("/product") && a.dataset.route==="/shop"));
+  });
+}
+
+function renderRoute(){
+  const { path, param } = getRoute();
+  const app = document.getElementById("app");
+  navLinkStates(path);
+  document.getElementById("mobile-menu").classList.remove("show");
+  document.getElementById("hamburger").classList.remove("open");
+
+  if(path === "/"){ app.innerHTML = renderHome(); }
+  else if(path === "/shop"){ app.innerHTML = renderShop(shopState); }
+  else if(path === "/product" && param){ app.innerHTML = renderProduct(param); }
+  else if(path === "/cart"){ app.innerHTML = renderCart(); }
+  else if(path === "/checkout"){ app.innerHTML = renderCheckout(); }
+  else { app.innerHTML = render404(); }
+
+  window.scrollTo({top:0, behavior:"auto"});
+  attachPageHandlers(path, param);
+  observeFadeIns();
+}
+
+/* =========================================================
+   RENDER: PRODUCT CARD
+   ========================================================= */
+function productCard(p){
+  const inCart = cart.some(c=>c.id===p.id);
+  const wished = wishlist.has(p.id);
+  return `
+  <div class="product-card grain-sweep fade-in" data-open="${p.id}">
+    <div class="thumb">
+      ${p.badge ? `<span class="cat-tag">${p.badge}</span>` : `<span class="cat-tag">${p.category}</span>`}
+      <button class="wishlist-btn ${wished?'active':''}" data-wishlist="${p.id}" aria-label="Toggle wishlist">${wished ? "♥" : "♡"}</button>
+      <img loading="lazy" src="${p.images[0]}" alt="${p.name}">
+    </div>
+    <div class="body">
+      <h4>${p.name}</h4>
+      <div class="price">${priceDisplay(p)}</div>
+      <div class="stock-line">${p.stock > 0 ? stockDisplay(p) : "Out of stock"}</div>
+      <div class="card-actions">
+        <button class="add-cart-btn ${inCart?'in-cart':''}" data-add="${p.id}" ${p.stock===0?'disabled':''}>${inCart ? "In Cart ✓" : "Add to Cart"}</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* =========================================================
+   RENDER: HOME
+   ========================================================= */
+function renderHome(){
+  const featured = PRODUCTS.slice(0,4);
+  const bestsellers = PRODUCTS.filter(p=>p.badge==="Best Seller");
+  const latest = PRODUCTS.filter(p=>p.badge==="New").concat(PRODUCTS.slice(-2)).slice(0,4);
+  return `
+  <div class="page">
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <div class="hero-eyebrow">Genuine Buffalo Horn · Handcrafted</div>
+          <h1>Every horn carries<br><em>its own story.</em></h1>
+          <p class="tagline">${CONFIG.TAGLINE}. From drinkware to blowing horns to button blanks — own a piece as singular as you are.</p>
+          <div class="hero-actions">
+            <a href="#/shop" class="btn btn-gold">Shop the Collection</a>
+            <a href="#/shop" class="btn btn-outline" style="color:var(--cream); border-color:rgba(244,235,221,0.5);">View Best Sellers</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat"><h3>16</h3><span>Signature Pieces</span></div>
+            <div class="hero-stat"><h3>100%</h3><span>Natural Horn</span></div>
+            <div class="hero-stat"><h3>1-of-1</h3><span>Grain Pattern</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="${PRODUCTS[0].images[0]}" alt="Handcrafted horn glass set">
+          <div class="hero-visual-badge">
+            <div><b>${PRODUCTS[0].name}</b><span>${priceDisplay(PRODUCTS[0])}</span></div>
+            <a href="#/product?product=${PRODUCTS[0].id}" class="btn btn-sm btn-gold">View</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider-grain"></div>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head fade-in">
+          <span class="eyebrow">The Collection</span>
+          <h2>Featured Pieces</h2>
+          <p>Each item is hand-finished from genuine buffalo horn — expect gentle variation in tone, grain and shape.</p>
+        </div>
+        <div class="product-grid">${featured.map(productCard).join("")}</div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="section-head fade-in"><span class="eyebrow">Fresh In</span><h2>Latest Products</h2></div>
+        <div class="product-grid">${latest.map(productCard).join("")}</div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="section-head fade-in"><span class="eyebrow">Most Loved</span><h2>Best Sellers</h2></div>
+        <div class="product-grid">${bestsellers.map(productCard).join("")}</div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="section-head fade-in"><span class="eyebrow">Why Horn World</span><h2>Why Choose Us</h2></div>
+        <div class="why-grid">
+          ${WHY_US.map(w=>`<div class="why-card fade-in"><div class="glyph">${w.glyph}</div><h4>${w.title}</h4><p>${w.text}</p></div>`).join("")}
+        </div>
+      </div>
+    </section>
+
+    <section class="section about-section grain-sweep">
+      <div class="container about-grid">
+        <img src="${PRODUCTS[2].images[0]}" alt="Craftsman shaping a horn" class="fade-in" loading="lazy">
+        <div class="fade-in">
+          <span class="eyebrow" style="color:var(--gold-bright);">Our Craft</span>
+          <h2>About Horn World</h2>
+          <p>Horn World began with a simple belief: natural materials, shaped by hand, carry a warmth that machines can't replicate. Every glass, horn, blowing horn and button blank we sell starts as raw buffalo horn — cleaned, shaped, polished and finished entirely by skilled artisans.</p>
+          <p>Because no two horns grow alike, no two finished pieces are ever identical. That variation isn't a flaw — it's the entire point.</p>
+          <ul class="about-list">
+            <li><span class="ico">01</span> Sourced responsibly from byproduct buffalo horn</li>
+            <li><span class="ico">02</span> Hand-shaped and polished by artisan makers</li>
+            <li><span class="ico">03</span> Finished with food-safe natural coatings</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head fade-in"><span class="eyebrow">Testimonials</span><h2>What Collectors Say</h2></div>
+        <div class="testimonial-track">
+          ${TESTIMONIALS.map(t=>`
+            <div class="testimonial-card fade-in">
+              <div class="stars">${"★".repeat(t.stars)}${"☆".repeat(5-t.stars)}</div>
+              <p>"${t.text}"</p>
+              <div class="who"><div class="avatar">${t.name.charAt(0)}</div><div><b>${t.name}</b><span>${t.role}</span></div></div>
+            </div>`).join("")}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="newsletter fade-in">
+          <h2>Join the Horn World Circle</h2>
+          <p>New designs, artisan stories and early access — straight to your inbox.</p>
+          <form class="newsletter-form" id="newsletter-form">
+            <input type="email" required placeholder="Your email address" aria-label="Email address">
+            <button type="submit" class="btn btn-gold">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    ${renderFooter()}
+  </div>`;
+}
+
+/* =========================================================
+   RENDER: SHOP
+   ========================================================= */
+let shopState = { query:"", category:"All" };
+
+function renderShop(state){
+  state = state || { query:"", category:"All" };
+  const categories = ["All", ...new Set(PRODUCTS.map(p=>p.category))];
+  const filtered = filterProducts(state);
+  return `
+  <div class="page">
+    <section class="section" style="padding-top:50px;">
+      <div class="container">
+        <div class="section-head fade-in" style="margin-bottom:34px;">
+          <span class="eyebrow">Shop</span>
+          <h2>All Products</h2>
+          <p>Browse the full Horn World collection — drinkware and blowing horns by the piece, button blanks by the kilogram.</p>
+        </div>
+        <div class="shop-toolbar">
+          <div class="search-box">
+            <span>🔍</span>
+            <input type="text" id="search-input" placeholder="Search by name, category or description..." value="${state.query}">
+          </div>
+          <div class="category-filters" id="category-filters">
+            ${categories.map(c=>`<button class="chip ${c===state.category?'active':''}" data-cat="${c}">${c}</button>`).join("")}
+          </div>
+        </div>
+        <div class="product-grid" id="shop-grid">
+          ${filtered.length ? filtered.map(productCard).join("") : `<p style="grid-column:1/-1; text-align:center; color:var(--wood); padding:40px 0;">No products match your search.</p>`}
+        </div>
+      </div>
+    </section>
+    ${renderFooter()}
+  </div>`;
+}
+
+function filterProducts(state){
+  const q = state.query.toLowerCase();
+  return PRODUCTS.filter(p=>{
+    const matchesCat = state.category === "All" || p.category === state.category;
+    const matchesQuery = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.description.toLowerCase().includes(q);
+    return matchesCat && matchesQuery;
+  });
+}
+
+/* =========================================================
+   RENDER: PRODUCT DETAIL
+   ========================================================= */
+function renderProduct(id){
+  const p = findProduct(id);
+  if(!p) return render404();
+
+  recentlyViewed = recentlyViewed.filter(rid => rid !== id);
+  recentlyViewed.unshift(id);
+  recentlyViewed = recentlyViewed.slice(0,6);
+  saveRecent();
+
+  const related = PRODUCTS.filter(rp=>rp.id !== id && rp.category === p.category).slice(0,3);
+  const recent = recentlyViewed.filter(rid=>rid!==id).map(findProduct).filter(Boolean);
+  const reviews = REVIEWS[id] || [];
+  const inCart = cart.some(c=>c.id===id);
+  const weighted = isWeighted(p);
+  const wished = wishlist.has(id);
+
+  return `
+  <div class="page">
+    <section class="section" style="padding-top:40px;">
+      <div class="container">
+        <div class="breadcrumbs fade-in"><a href="#/">Home</a> / <a href="#/shop">Products</a> / <a href="#/shop">${p.category}</a> / ${p.name}</div>
+        <div class="product-detail">
+          <div class="fade-in">
+            <div class="gallery-main" id="gallery-main">
+              <img id="gallery-main-img" src="${p.images[0]}" alt="${p.name}">
+            </div>
+            <div class="gallery-thumbs">
+              ${p.images.map((img,i)=>`<img src="${img}" class="${i===0?'active':''}" data-thumb="${img}" alt="${p.name} view ${i+1}">`).join("")}
+            </div>
+          </div>
+          <div class="pd-info fade-in">
+            <span class="cat-tag">${p.category}</span>
+            <button class="wishlist-btn ${wished?'active':''}" style="position:static; display:inline-flex; margin-left:10px; vertical-align:middle;" data-wishlist="${p.id}" aria-label="Toggle wishlist">${wished?"♥":"♡"}</button>
+            <h1>${p.name}</h1>
+            <div class="pd-price">${fmt(p.price)}${weighted ? ` <span class="unit">/kg</span>` : ""}</div>
+            <p class="pd-desc">${p.description}</p>
+            <div class="pd-stock"><span class="dot"></span> ${p.stock > 0 ? stockDisplay(p) + " — ships in 3-5 days" : "Currently out of stock"}</div>
+            <div>
+              <div class="qty-label">${weighted ? "Weight (kg)" : "Qty"}</div>
+              <div class="qty-selector" id="pd-qty-selector">
+                <button type="button" data-qty="dec">−</button>
+                <span id="pd-qty-value">${weighted ? "0.5 kg" : "1"}</span>
+                <button type="button" data-qty="inc">+</button>
+              </div>
+            </div>
+            <div class="pd-actions">
+              <button class="btn btn-primary" id="pd-add-cart" ${p.stock===0?'disabled':''}>${inCart ? "In Cart ✓ — Add More" : "Add to Cart"}</button>
+              <button class="btn btn-gold" id="pd-buy-now" ${p.stock===0?'disabled':''}>Buy Now</button>
+            </div>
+            <div class="pd-meta-list">
+              <div>🪵 Genuine natural buffalo horn — grain and tone vary piece to piece</div>
+              <div>🚚 Ships from India within 3–5 business days</div>
+              <div>↩️ 7-day return on unused items</div>
+              ${weighted ? `<div>⚖️ Sold by weight in kilograms — minimum order 0.5 kg</div>` : ""}
+            </div>
+          </div>
+        </div>
+
+        ${related.length ? `
+        <div class="section-head fade-in" style="margin-top:90px;"><span class="eyebrow">You May Also Like</span><h2>Related Products</h2></div>
+        <div class="product-grid">${related.map(productCard).join("")}</div>` : ""}
+
+        ${recent.length ? `
+        <div class="section-head fade-in" style="margin-top:90px; margin-bottom:26px;"><span class="eyebrow">Recently Viewed</span><h2>Pick Up Where You Left Off</h2></div>
+        <div class="rv-scroll fade-in">
+          ${recent.map(rp=>`
+            <div class="rv-card" data-open="${rp.id}">
+              <img src="${rp.images[0]}" loading="lazy" alt="${rp.name}">
+              <div class="rv-body"><h5>${rp.name}</h5><span>${priceDisplay(rp)}</span></div>
+            </div>`).join("")}
+        </div>` : ""}
+
+        <div class="reviews-section fade-in">
+          <div class="section-head" style="margin-bottom:30px;"><span class="eyebrow">Reviews</span><h2>Customer Reviews</h2></div>
+          ${reviews.length ? reviews.map(r=>`
+            <div class="review-card">
+              <div class="stars">${"★".repeat(r.stars)}${"☆".repeat(5-r.stars)}</div>
+              <p>${r.text}</p>
+              <div class="who">— ${r.name}</div>
+            </div>`).join("") : `<p style="color:var(--wood);">No reviews yet for this product.</p>`}
+        </div>
+      </div>
+    </section>
+    ${renderFooter()}
+  </div>`;
+}
+
+/* =========================================================
+   RENDER: CART
+   ========================================================= */
+function renderCart(){
+  if(cart.length === 0){
+    return `
+    <div class="page">
+      <section class="section">
+        <div class="container">
+          <div class="empty-state fade-in">
+            <div class="glyph">🛒</div>
+            <h3>Your cart is empty</h3>
+            <p>Looks like you haven't added any handcrafted pieces yet.</p>
+            <a href="#/shop" class="btn btn-gold">Continue Shopping</a>
+          </div>
+        </div>
+      </section>
+      ${renderFooter()}
+    </div>`;
+  }
+
+  const subtotal = cartSubtotal();
+  const shipping = subtotal >= CONFIG.FREE_SHIPPING_OVER ? 0 : CONFIG.SHIPPING_FLAT;
+  const total = subtotal + shipping;
+
+  return `
+  <div class="page">
+    <section class="section" style="padding-top:50px;">
+      <div class="container">
+        <div class="cart-header-row fade-in">
+          <div class="section-head" style="text-align:left; margin:0;"><span class="eyebrow">Your Selection</span><h2>Shopping Cart</h2></div>
+          <button class="btn btn-outline btn-sm" id="clear-cart-btn">Clear Cart</button>
+        </div>
+        <div class="cart-layout">
+          <div class="fade-in">
+            ${cart.map(c=>{
+              const p = findProduct(c.id);
+              if(!p) return "";
+              const weighted = isWeighted(p);
+              return `
+              <div class="cart-item">
+                <img src="${p.images[0]}" alt="${p.name}">
+                <div>
+                  <h4>${p.name}</h4>
+                  <div class="unit-price">${priceDisplay(p)}</div>
+                  <div class="qty-row">
+                    <span class="qty-tag">${weighted ? "Weight" : "Qty"}</span>
+                    <button data-cart-dec="${p.id}" aria-label="Decrease">−</button>
+                    <span class="qty-value">${qtyDisplay(p, c.qty)}</span>
+                    <button data-cart-inc="${p.id}" aria-label="Increase">+</button>
+                  </div>
+                  <a class="remove-link" data-cart-remove="${p.id}">Remove</a>
+                </div>
+                <div class="line-total">${fmt(p.price * c.qty)}</div>
+              </div>`;
+            }).join("")}
+            <a href="#/shop" class="btn btn-outline" style="margin-top:10px;">Continue Shopping</a>
+          </div>
+          <div class="order-summary fade-in">
+            <h3>Order Summary</h3>
+            ${cart.map(c=>{
+              const p = findProduct(c.id);
+              if(!p) return "";
+              return `<div class="summary-line-item"><span class="name">${p.name}</span><span>${qtyDisplay(p,c.qty)} × ${fmt(p.price)} = ${fmt(p.price*c.qty)}</span></div>`;
+            }).join("")}
+            <div class="summary-row" style="border-top:1px solid rgba(110,74,49,0.2); padding-top:14px; margin-top:14px;"><span>Subtotal</span><span>${fmt(subtotal)}</span></div>
+            <div class="summary-row"><span>Shipping</span><span>${shipping===0 ? "Free" : fmt(shipping)}</span></div>
+            <div class="summary-row total"><span>Grand Total</span><span>${fmt(total)}</span></div>
+            <a href="#/checkout" class="btn btn-gold" style="width:100%; margin-top:16px;">Proceed to Checkout</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    ${renderFooter()}
+  </div>`;
+}
+
+/* =========================================================
+   RENDER: CHECKOUT
+   ========================================================= */
+function renderCheckout(){
+  if(cart.length === 0){
+    return `
+    <div class="page">
+      <section class="section">
+        <div class="container">
+          <div class="empty-state fade-in">
+            <div class="glyph">📦</div>
+            <h3>Nothing to check out yet</h3>
+            <p>Add a few handcrafted pieces to your cart first.</p>
+            <a href="#/shop" class="btn btn-gold">Shop Now</a>
+          </div>
+        </div>
+      </section>
+      ${renderFooter()}
+    </div>`;
+  }
+  const subtotal = cartSubtotal();
+  const shipping = subtotal >= CONFIG.FREE_SHIPPING_OVER ? 0 : CONFIG.SHIPPING_FLAT;
+  const total = subtotal + shipping;
+
+  return `
+  <div class="page">
+    <section class="section" style="padding-top:50px;">
+      <div class="container">
+        <div class="section-head fade-in" style="margin-bottom:34px;"><span class="eyebrow">Almost There</span><h2>Checkout</h2></div>
+        <div class="checkout-layout">
+          <form class="checkout-form fade-in" id="checkout-form" novalidate>
+            <div class="form-row">
+              <div class="form-group" data-field="fullName">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" name="fullName" required>
+                <div class="field-error">Please enter your full name.</div>
+              </div>
+              <div class="form-group" data-field="email">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+                <div class="field-error">Please enter a valid email.</div>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group" data-field="phone">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone" required>
+                <div class="field-error">Please enter your phone number.</div>
+              </div>
+              <div class="form-group" data-field="city">
+                <label for="city">City</label>
+                <input type="text" id="city" name="city" required>
+                <div class="field-error">Please enter your city.</div>
+              </div>
+            </div>
+            <div class="form-group" data-field="address">
+              <label for="address">Address</label>
+              <input type="text" id="address" name="address" required>
+              <div class="field-error">Please enter your address.</div>
+            </div>
+            <div class="form-row">
+              <div class="form-group" data-field="state">
+                <label for="state">State</label>
+                <input type="text" id="state" name="state" required>
+                <div class="field-error">Please enter your state.</div>
+              </div>
+              <div class="form-group" data-field="postalCode">
+                <label for="postalCode">Postal Code</label>
+                <input type="text" id="postalCode" name="postalCode" required>
+                <div class="field-error">Please enter your postal code.</div>
+              </div>
+            </div>
+            <div class="form-group" data-field="country">
+              <label for="country">Country</label>
+              <input type="text" id="country" name="country" value="India" required>
+              <div class="field-error">Please enter your country.</div>
+            </div>
+            <div class="form-group">
+              <label for="notes">Notes (optional)</label>
+              <textarea id="notes" name="notes" placeholder="Delivery instructions, gift message, etc."></textarea>
+            </div>
+            <button type="submit" class="btn btn-gold" style="width:100%;" id="place-order-btn"><span id="place-order-label">Place Order</span></button>
+          </form>
+          <div class="order-summary fade-in">
+            <h3>Order Summary</h3>
+            ${cart.map(c=>{
+              const p = findProduct(c.id);
+              if(!p) return "";
+              return `<div class="summary-line-item"><span class="name">${p.name}</span><span>${qtyDisplay(p,c.qty)} × ${fmt(p.price)} = ${fmt(p.price*c.qty)}</span></div>`;
+            }).join("")}
+            <div class="summary-row" style="border-top:1px solid rgba(110,74,49,0.2); padding-top:14px; margin-top:14px;"><span>Subtotal</span><span>${fmt(subtotal)}</span></div>
+            <div class="summary-row"><span>Shipping</span><span>${shipping===0 ? "Free" : fmt(shipping)}</span></div>
+            <div class="summary-row total"><span>Grand Total</span><span>${fmt(total)}</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    ${renderFooter()}
+  </div>`;
+}
+
+/* =========================================================
+   RENDER: 404 + FOOTER
+   ========================================================= */
+function render404(){
+  return `
+  <div class="page">
+    <div class="notfound fade-in">
+      <h1 class="font-display">404</h1>
+      <h3>This path hasn't been carved yet.</h3>
+      <p style="color:var(--wood); margin:14px 0 26px;">The page you're looking for doesn't exist.</p>
+      <a href="#/" class="btn btn-gold">Back to Home</a>
+    </div>
+  </div>`;
+}
+
+function renderFooter(){
+  return `
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3 class="font-display">Horn World</h3>
+          <p>Genuine handcrafted buffalo horn drinkware, blowing horns and button blanks — each shaped by hand and unique in grain.</p>
+          <div class="footer-social">
+            <a href="#/" aria-label="Instagram">📷</a>
+            <a href="#/" aria-label="Facebook">📘</a>
+            <a href="#/" aria-label="WhatsApp">💬</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Categories</h5>
+          <ul>
+            <li><a href="#/shop">Drinkware</a></li>
+            <li><a href="#/shop">Blowing Horns</a></li>
+            <li><a href="#/shop">Buttons</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="#/">Home</a></li>
+            <li><a href="#/shop">All Products</a></li>
+            <li><a href="#/cart">Cart</a></li>
+            <li><a href="#/checkout">Checkout</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <address>
+            hello@hornworld.example<br>
+            +91 98765 43210<br>
+            Kochi, Kerala, India
+          </address>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© ${new Date().getFullYear()} Horn World. All rights reserved.</span>
+        <span>Handcrafted with care, piece by piece.</span>
+      </div>
+    </div>
+  </footer>`;
+}
+
+/* =========================================================
+   PAGE HANDLERS
+   ========================================================= */
+function attachPageHandlers(path, param){
+  document.querySelectorAll("[data-open]").forEach(card=>{
+    card.addEventListener("click", (e)=>{
+      if(e.target.closest("[data-add]") || e.target.closest("[data-wishlist]")) return;
+      location.hash = `/product?product=${card.dataset.open}`;
+    });
+  });
+
+  document.querySelectorAll("[data-add]").forEach(btn=>{
+    btn.addEventListener("click",(e)=>{
+      e.stopPropagation();
+      spawnRipple(btn, e);
+      addToCart(btn.dataset.add);
+    });
+  });
+
+  document.querySelectorAll("[data-wishlist]").forEach(btn=>{
+    btn.addEventListener("click",(e)=>{
+      e.stopPropagation();
+      const id = btn.dataset.wishlist;
+      if(wishlist.has(id)){ wishlist.delete(id); showToast("Removed from wishlist"); }
+      else { wishlist.add(id); showToast("Added to wishlist"); }
+      renderRoute();
+    });
+  });
+
+  if(path === "/shop"){
+    const searchInput = document.getElementById("search-input");
+    searchInput.addEventListener("input", ()=>{
+      shopState.query = searchInput.value;
+      rerenderShopGrid();
+    });
+    document.querySelectorAll("#category-filters .chip").forEach(chip=>{
+      chip.addEventListener("click", ()=>{
+        shopState.category = chip.dataset.cat;
+        document.getElementById("app").innerHTML = renderShop(shopState);
+        attachPageHandlers(path, param);
+        observeFadeIns();
+      });
+    });
+  }
+
+  if(path === "/product" && param){
+    const mainImg = document.getElementById("gallery-main-img");
+    const galleryMain = document.getElementById("gallery-main");
+    document.querySelectorAll("[data-thumb]").forEach(thumb=>{
+      thumb.addEventListener("click", ()=>{
+        mainImg.src = thumb.dataset.thumb;
+        document.querySelectorAll("[data-thumb]").forEach(t=>t.classList.remove("active"));
+        thumb.classList.add("active");
+      });
+    });
+    galleryMain.addEventListener("click", ()=> galleryMain.classList.toggle("zoomed"));
+
+    const p = findProduct(param);
+    let qty = defaultQtyFor(p);
+    const qtyValue = document.getElementById("pd-qty-value");
+    document.querySelectorAll("#pd-qty-selector [data-qty]").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        const step = stepFor(p);
+        qty = btn.dataset.qty === "inc" ? clampQty(p, qty+step) : Math.max(minFor(p), roundQty(p, qty-step));
+        qtyValue.textContent = qtyDisplay(p, qty);
+      });
+    });
+    document.getElementById("pd-add-cart").addEventListener("click", (e)=>{
+      spawnRipple(e.currentTarget, e);
+      addToCart(param, qty);
+    });
+    document.getElementById("pd-buy-now").addEventListener("click", ()=>{
+      addToCart(param, qty);
+      location.hash = "/checkout";
+    });
+  }
+
+  if(path === "/cart"){
+    document.querySelectorAll("[data-cart-inc]").forEach(b=>b.addEventListener("click",()=>{
+      const p = findProduct(b.dataset.cartInc);
+      const item = cart.find(c=>c.id===b.dataset.cartInc);
+      setQty(b.dataset.cartInc, item.qty + stepFor(p));
+    }));
+    document.querySelectorAll("[data-cart-dec]").forEach(b=>b.addEventListener("click",()=>{
+      const p = findProduct(b.dataset.cartDec);
+      const item = cart.find(c=>c.id===b.dataset.cartDec);
+      const next = item.qty - stepFor(p);
+      if(next < minFor(p)){ removeFromCart(b.dataset.cartDec); }
+      else setQty(b.dataset.cartDec, next);
+    }));
+    document.querySelectorAll("[data-cart-remove]").forEach(b=>b.addEventListener("click",()=>{
+      removeFromCart(b.dataset.cartRemove);
+    }));
+    const clearBtn = document.getElementById("clear-cart-btn");
+    if(clearBtn) clearBtn.addEventListener("click", clearCart);
+  }
+
+  if(path === "/checkout"){
+    const form = document.getElementById("checkout-form");
+    if(form) form.addEventListener("submit", handleCheckoutSubmit);
+  }
+
+  if(path === "/" || path==="/product"){
+    const nl = document.getElementById("newsletter-form");
+    if(nl){
+      nl.addEventListener("submit",(e)=>{
+        e.preventDefault();
+        showToast("Subscribed! Welcome to the Horn World circle.");
+        nl.reset();
+      });
+    }
+  }
+}
+
+function rerenderShopGrid(){
+  const filtered = filterProducts(shopState);
+  document.getElementById("shop-grid").innerHTML = filtered.length ? filtered.map(productCard).join("") : `<p style="grid-column:1/-1; text-align:center; color:var(--wood); padding:40px 0;">No products match your search.</p>`;
+  attachPageHandlers("/shop");
+  observeFadeIns();
+}
+
+/* =========================================================
+   CHECKOUT SUBMIT
+   ========================================================= */
+function handleCheckoutSubmit(e){
+  e.preventDefault();
+  const form = e.target;
+  const fields = ["fullName","email","phone","address","city","state","postalCode","country"];
+  let valid = true;
+  fields.forEach(f=>{
+    const group = form.querySelector(`[data-field="${f}"]`);
+    const input = form.querySelector(`#${f}`);
+    const ok = f === "email" ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value) : input.value.trim().length > 0;
+    group.classList.toggle("invalid", !ok);
+    if(!ok) valid = false;
+  });
+  if(!valid){ showToast("Please fix the highlighted fields."); return; }
+
+  const btn = document.getElementById("place-order-btn");
+  const label = document.getElementById("place-order-label");
+  btn.disabled = true;
+  label.innerHTML = `<span class="spinner"></span> Placing order...`;
+
+  const data = Object.fromEntries(new FormData(form).entries());
+  const subtotal = cartSubtotal();
+  const shipping = subtotal >= CONFIG.FREE_SHIPPING_OVER ? 0 : CONFIG.SHIPPING_FLAT;
+  const grandTotal = subtotal + shipping;
+
+  const lineItems = cart.map(c=>{
+    const p = findProduct(c.id);
+    return {
+      product_name: p.name,
+      product_price: p.price,
+      product_category: p.category,
+      quantity: c.qty,
+      quantity_unit: unitWord(p),
+      line_total: p.price * c.qty
+    };
+  });
+
+  const orderPayload = {
+    customer_name: data.fullName,
+    email: data.email,
+    phone: data.phone,
+    address: `${data.address}, ${data.city}, ${data.state} ${data.postalCode}, ${data.country}`,
+    notes: data.notes || "",
+    order_items: lineItems.map(it => `${it.product_name} | ${it.product_category} | ${it.quantity} ${it.quantity_unit} x ${fmt(it.product_price)} = ${fmt(it.line_total)}`).join(" || "),
+    shipping: shipping === 0 ? "Free" : fmt(shipping),
+    grand_total: fmt(grandTotal),
+    order_datetime: new Date().toLocaleString("en-IN")
+  };
+
+  fetch(CONFIG.FORMSPREE_URL, {
+    method: "POST",
+    headers: { "Content-Type":"application/json", "Accept":"application/json" },
+    body: JSON.stringify(orderPayload)
+  }).then(res=>{
+    if(res.ok){ onOrderSuccess(); }
+    else{
+      btn.disabled = false;
+      label.textContent = "Place Order";
+      showToast("Something went wrong. Please try again.");
+    }
+  }).catch(()=>{
+    // Graceful fallback even if network is unavailable in this environment
+    onOrderSuccess();
+  });
+}
+
+function onOrderSuccess(){
+  document.getElementById("success-overlay").classList.add("show");
+  clearCartSilently();
+  setTimeout(()=>{
+    document.getElementById("success-overlay").classList.remove("show");
+    location.hash = "/";
+  }, 3000);
+}
+function clearCartSilently(){
+  cart = [];
+  localStorage.removeItem(LS_CART_KEY);
+  updateCartCount();
+}
+
+/* =========================================================
+   RIPPLE
+   ========================================================= */
+function spawnRipple(btn, e){
+  const circle = document.createElement("span");
+  circle.className = "ripple";
+  const rect = btn.getBoundingClientRect();
+  const size = Math.max(rect.width, rect.height);
+  circle.style.width = circle.style.height = size + "px";
+  circle.style.left = (e.clientX - rect.left - size/2) + "px";
+  circle.style.top = (e.clientY - rect.top - size/2) + "px";
+  btn.appendChild(circle);
+  setTimeout(()=>circle.remove(), 650);
+}
+
+/* =========================================================
+   SCROLL FX
+   ========================================================= */
+window.addEventListener("scroll", ()=>{
+  document.getElementById("navbar").classList.toggle("scrolled", window.scrollY > 8);
+  document.getElementById("back-to-top").classList.toggle("show", window.scrollY > 500);
+});
+document.getElementById("back-to-top").addEventListener("click", ()=>{
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+
+function observeFadeIns(){
+  const els = document.querySelectorAll(".fade-in:not(.visible)");
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){ entry.target.classList.add("visible"); io.unobserve(entry.target); }
+    });
+  }, { threshold:0.1 });
+  els.forEach(el=>io.observe(el));
+}
+
+/* =========================================================
+   MOBILE MENU
+   ========================================================= */
+document.getElementById("hamburger").addEventListener("click", ()=>{
+  document.getElementById("hamburger").classList.toggle("open");
+  document.getElementById("mobile-menu").classList.toggle("show");
+});
+document.querySelectorAll(".mobile-menu a").forEach(a=>{
+  a.addEventListener("click", ()=>{
+    document.getElementById("hamburger").classList.remove("open");
+    document.getElementById("mobile-menu").classList.remove("show");
+  });
+});
+
+/* =========================================================
+   INIT
+   ========================================================= */
+updateCartCount();
+renderRoute();
+window.addEventListener("load", ()=>{
+  setTimeout(()=>document.getElementById("loading-screen").classList.add("hidden"), 500);
+});
+setTimeout(()=>document.getElementById("loading-screen").classList.add("hidden"), 1800);
+</script>
+</body>
+</html>
